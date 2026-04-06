@@ -1,4 +1,4 @@
-# 🎓 SUAP·Edu — Sistema Acadêmico
+# 🎓 Academic·Edu — Sistema Acadêmico
 **IFSULDEMINAS Campus Muzambinho | Disciplina: PSOO**
 
 Sistema acadêmico completo desenvolvido com Python, Django e PostgreSQL,
