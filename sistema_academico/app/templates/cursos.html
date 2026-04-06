@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Cursos{% endblock %}
+{% block content %}
+<div class="container fade-in-up">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Cur<span>sos</span></h1>
+      <p class="page-subtitle">RF05 — Gerenciar cursos</p>
+    </div>
+    <span class="badge-count" id="row-count">{{ cursos|length }} registro{{ cursos|length|pluralize:"s" }}</span>
+  </div>
+  <div class="table-wrapper">
+    <div class="table-toolbar">
+      <span class="table-toolbar-title">Listagem de cursos</span>
+      <input class="search-input" id="table-search" type="text" placeholder="Buscar... ( / )">
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="0">Nome do Curso <span class="sort-icon">↕</span></th>
+            <th data-sort="1">Carga Horária <span class="sort-icon">↕</span></th>
+            <th data-sort="2">Duração (meses) <span class="sort-icon">↕</span></th>
+            <th data-sort="3">Área do Saber <span class="sort-icon">↕</span></th>
+            <th data-sort="4">Instituição <span class="sort-icon">↕</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in cursos %}
+          <tr>
+            <td>{{ c.nome }}</td>
+            <td class="td-mono">{{ c.carga_horaria_total }}h</td>
+            <td class="td-mono">{{ c.duracao_meses }} meses</td>
+            <td>{% if c.area_saber %}<span class="tag tag-green">{{ c.area_saber }}</span>{% else %}—{% endif %}</td>
+            <td>{{ c.instituicao|default:"—" }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5"><div class="empty-state"><div class="empty-icon">🎓</div><p>Nenhum curso cadastrado. <a href="/admin/app/curso/add/">Adicionar via Admin</a></p></div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

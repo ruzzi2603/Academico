@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Áreas do Saber{% endblock %}
+{% block content %}
+<div class="container fade-in-up">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Áreas do <span>Saber</span></h1>
+      <p class="page-subtitle">RF04 — Gerenciar áreas do saber</p>
+    </div>
+    <span class="badge-count" id="row-count">{{ areas|length }} registro{{ areas|length|pluralize:"s" }}</span>
+  </div>
+  <div class="table-wrapper">
+    <div class="table-toolbar">
+      <span class="table-toolbar-title">Listagem de áreas</span>
+      <input class="search-input" id="table-search" type="text" placeholder="Buscar... ( / )">
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="0">#</th>
+            <th data-sort="1">Nome da Área <span class="sort-icon">↕</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in areas %}
+          <tr>
+            <td class="td-mono">{{ forloop.counter }}</td>
+            <td><span class="tag tag-green">{{ a.nome }}</span></td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="2"><div class="empty-state"><div class="empty-icon">🔬</div><p>Nenhuma área cadastrada. <a href="/admin/app/areasaber/add/">Adicionar via Admin</a></p></div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

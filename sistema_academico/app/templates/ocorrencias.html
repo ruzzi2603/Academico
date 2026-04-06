@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Ocorrências{% endblock %}
+{% block content %}
+<div class="container fade-in-up">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Ocor<span>rências</span></h1>
+      <p class="page-subtitle">RF13 — Gerenciar ocorrências / advertências</p>
+    </div>
+    <span class="badge-count" id="row-count">{{ ocorrencias|length }} registro{{ ocorrencias|length|pluralize:"s" }}</span>
+  </div>
+  <div class="table-wrapper">
+    <div class="table-toolbar">
+      <span class="table-toolbar-title">Listagem de ocorrências</span>
+      <input class="search-input" id="table-search" type="text" placeholder="Buscar... ( / )">
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="0">Pessoa <span class="sort-icon">↕</span></th>
+            <th data-sort="1">Data <span class="sort-icon">↕</span></th>
+            <th data-sort="2">Curso <span class="sort-icon">↕</span></th>
+            <th data-sort="3">Disciplina <span class="sort-icon">↕</span></th>
+            <th data-sort="4">Descrição <span class="sort-icon">↕</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for o in ocorrencias %}
+          <tr>
+            <td>{{ o.pessoa }}</td>
+            <td class="td-mono">{{ o.data|date:"d/m/Y" }}</td>
+            <td><span class="tag tag-blue">{{ o.curso }}</span></td>
+            <td>{{ o.disciplina }}</td>
+            <td style="max-width:300px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              <span class="tag tag-red" title="{{ o.descricao }}">⚠ {{ o.descricao|truncatechars:60 }}</span>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5"><div class="empty-state"><div class="empty-icon">⚠️</div><p>Nenhuma ocorrência cadastrada. <a href="/admin/app/ocorrencia/add/">Adicionar via Admin</a></p></div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

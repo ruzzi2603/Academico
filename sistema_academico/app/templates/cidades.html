@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Cidades{% endblock %}
+{% block content %}
+<div class="container fade-in-up">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Ci<span>dades</span></h1>
+      <p class="page-subtitle">RF12 — Gerenciar cidades</p>
+    </div>
+    <span class="badge-count" id="row-count">{{ cidades|length }} registro{{ cidades|length|pluralize:"s" }}</span>
+  </div>
+  <div class="table-wrapper">
+    <div class="table-toolbar">
+      <span class="table-toolbar-title">Listagem de cidades</span>
+      <input class="search-input" id="table-search" type="text" placeholder="Buscar... ( / )">
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="0">Nome da Cidade <span class="sort-icon">↕</span></th>
+            <th data-sort="1">UF <span class="sort-icon">↕</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in cidades %}
+          <tr>
+            <td>{{ c.nome }}</td>
+            <td><span class="tag tag-blue">{{ c.uf }}</span></td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="2"><div class="empty-state"><div class="empty-icon">📍</div><p>Nenhuma cidade cadastrada. <a href="/admin/app/cidade/add/">Adicionar via Admin</a></p></div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Turmas{% endblock %}
+{% block content %}
+<div class="container fade-in-up">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Tur<span>mas</span></h1>
+      <p class="page-subtitle">RF06 — Gerenciar turmas</p>
+    </div>
+    <span class="badge-count" id="row-count">{{ turmas|length }} registro{{ turmas|length|pluralize:"s" }}</span>
+  </div>
+  <div class="table-wrapper">
+    <div class="table-toolbar">
+      <span class="table-toolbar-title">Listagem de turmas</span>
+      <input class="search-input" id="table-search" type="text" placeholder="Buscar... ( / )">
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="0">Nome da Turma <span class="sort-icon">↕</span></th>
+            <th data-sort="1">Curso <span class="sort-icon">↕</span></th>
+            <th data-sort="2">Turno <span class="sort-icon">↕</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in turmas %}
+          <tr>
+            <td>{{ t.nome }}</td>
+            <td>{% if t.curso %}<span class="tag tag-blue">{{ t.curso }}</span>{% else %}—{% endif %}</td>
+            <td>{% if t.turno %}<span class="tag tag-orange">{{ t.turno }}</span>{% else %}—{% endif %}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="3"><div class="empty-state"><div class="empty-icon">🏫</div><p>Nenhuma turma cadastrada. <a href="/admin/app/turma/add/">Adicionar via Admin</a></p></div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

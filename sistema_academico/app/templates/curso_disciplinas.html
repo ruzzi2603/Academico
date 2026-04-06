@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Cursos × Disciplinas{% endblock %}
+{% block content %}
+<div class="container fade-in-up">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Cursos <span>× Disciplinas</span></h1>
+      <p class="page-subtitle">RF14 — Gerenciar disciplinas por cursos</p>
+    </div>
+    <span class="badge-count" id="row-count">{{ curso_disciplinas|length }} registro{{ curso_disciplinas|length|pluralize:"s" }}</span>
+  </div>
+  <div class="table-wrapper">
+    <div class="table-toolbar">
+      <span class="table-toolbar-title">Vínculos de cursos e disciplinas</span>
+      <input class="search-input" id="table-search" type="text" placeholder="Buscar... ( / )">
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="0">Curso <span class="sort-icon">↕</span></th>
+            <th data-sort="1">Disciplina <span class="sort-icon">↕</span></th>
+            <th data-sort="2">Carga Horária <span class="sort-icon">↕</span></th>
+            <th data-sort="3">Período <span class="sort-icon">↕</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cd in curso_disciplinas %}
+          <tr>
+            <td><span class="tag tag-blue">{{ cd.curso }}</span></td>
+            <td>{{ cd.disciplina }}</td>
+            <td class="td-mono">{{ cd.carga_horaria }}h</td>
+            <td>{% if cd.periodo %}<span class="tag tag-purple">{{ cd.periodo }}</span>{% else %}—{% endif %}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4"><div class="empty-state"><div class="empty-icon">🔗</div><p>Nenhum vínculo cadastrado. <a href="/admin/app/cursodisciplina/add/">Adicionar via Admin</a></p></div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

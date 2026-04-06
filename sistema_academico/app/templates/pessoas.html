@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Pessoas{% endblock %}
+{% block content %}
+<div class="container fade-in-up">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Pes<span>soas</span></h1>
+      <p class="page-subtitle">RF01 — Gerenciar pessoas</p>
+    </div>
+    <span class="badge-count" id="row-count">{{ pessoas|length }} registro{{ pessoas|length|pluralize:"s" }}</span>
+  </div>
+
+  <div class="table-wrapper">
+    <div class="table-toolbar">
+      <span class="table-toolbar-title">Listagem de pessoas</span>
+      <input class="search-input" id="table-search" type="text" placeholder="Buscar... ( / )">
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="0">Nome <span class="sort-icon">↕</span></th>
+            <th data-sort="1">CPF <span class="sort-icon">↕</span></th>
+            <th data-sort="2">Nascimento <span class="sort-icon">↕</span></th>
+            <th data-sort="3">E-mail <span class="sort-icon">↕</span></th>
+            <th data-sort="4">Ocupação <span class="sort-icon">↕</span></th>
+            <th data-sort="5">Cidade <span class="sort-icon">↕</span></th>
+            <th data-sort="6">Pai <span class="sort-icon">↕</span></th>
+            <th data-sort="7">Mãe <span class="sort-icon">↕</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in pessoas %}
+          <tr>
+            <td>{{ p.nome }}</td>
+            <td class="td-mono">{{ p.cpf }}</td>
+            <td class="td-mono">{{ p.data_nasc|date:"d/m/Y" }}</td>
+            <td>{{ p.email|default:"—" }}</td>
+            <td>{% if p.ocupacao %}<span class="tag tag-purple">{{ p.ocupacao }}</span>{% else %}—{% endif %}</td>
+            <td>{{ p.cidade|default:"—" }}</td>
+            <td>{{ p.pai|default:"—" }}</td>
+            <td>{{ p.mae|default:"—" }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="8"><div class="empty-state"><div class="empty-icon">👤</div><p>Nenhuma pessoa cadastrada. <a href="/admin/app/pessoa/add/">Adicionar via Admin</a></p></div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div id="empty-search"  class="empty-state"><p>Nenhum resultado para a busca.</p></div>
+  </div>
+</div>
+{% endblock %}

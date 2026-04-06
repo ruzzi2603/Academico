@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero fade-in-up">
+    <p class="hero-eyebrow">Sistema Acadêmico Integrado</p>
+    <h1 class="hero-title">
+      Bem-vindo ao<br>
+      <span class="highlight">SUAP·Edu</span>
+    </h1>
+    <p class="hero-desc">
+      Plataforma de gestão acadêmica do IFSULDEMINAS Campus Muzambinho.
+      Gerencie pessoas, cursos, matrículas, avaliações e muito mais em um único lugar.
+    </p>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-grid stagger">
+    <a class="stat-card" href="/pessoas/">
+      <span class="stat-icon">👤</span>
+      <div class="stat-number" data-count="{{ total_pessoas }}">{{ total_pessoas }}</div>
+      <div class="stat-label">Pessoas Cadastradas</div>
+    </a>
+    <a class="stat-card" href="/cursos/">
+      <span class="stat-icon">🎓</span>
+      <div class="stat-number" data-count="{{ total_cursos }}">{{ total_cursos }}</div>
+      <div class="stat-label">Cursos Ativos</div>
+    </a>
+    <a class="stat-card" href="/matriculas/">
+      <span class="stat-icon">📋</span>
+      <div class="stat-number" data-count="{{ total_matriculas }}">{{ total_matriculas }}</div>
+      <div class="stat-label">Matrículas</div>
+    </a>
+    <a class="stat-card" href="/disciplinas/">
+      <span class="stat-icon">📚</span>
+      <div class="stat-number" data-count="{{ total_disciplinas }}">{{ total_disciplinas }}</div>
+      <div class="stat-label">Disciplinas</div>
+    </a>
+    <a class="stat-card" href="/turmas/">
+      <span class="stat-icon">🏫</span>
+      <div class="stat-number" data-count="{{ total_turmas }}">{{ total_turmas }}</div>
+      <div class="stat-label">Turmas</div>
+    </a>
+    <a class="stat-card" href="/avaliacoes/">
+      <span class="stat-icon">✍️</span>
+      <div class="stat-number" data-count="{{ total_avaliacoes }}">{{ total_avaliacoes }}</div>
+      <div class="stat-label">Avaliações</div>
+    </a>
+    <a class="stat-card" href="/ocorrencias/">
+      <span class="stat-icon">⚠️</span>
+      <div class="stat-number" data-count="{{ total_ocorrencias }}">{{ total_ocorrencias }}</div>
+      <div class="stat-label">Ocorrências</div>
+    </a>
+    <a class="stat-card" href="/instituicoes/">
+      <span class="stat-icon">🏛️</span>
+      <div class="stat-number" data-count="{{ total_instituicoes }}">{{ total_instituicoes }}</div>
+      <div class="stat-label">Instituições</div>
+    </a>
+  </div>
+
+  <!-- MODULES -->
+  <div class="page-header">
+    <div>
+      <h2 class="page-title">Módulos do <span>Sistema</span></h2>
+      <p class="page-subtitle">Acesse qualquer módulo diretamente</p>
+    </div>
+  </div>
+
+  <div class="modules-grid stagger">
+    <a class="module-card" href="/pessoas/">
+      <span class="module-icon">👤</span>
+      <div class="module-name">Pessoas</div>
+      <div class="module-desc">Cadastro e gestão de pessoas</div>
+    </a>
+    <a class="module-card" href="/ocupacoes/">
+      <span class="module-icon">💼</span>
+      <div class="module-name">Ocupações</div>
+      <div class="module-desc">Professor, aluno, coord...</div>
+    </a>
+    <a class="module-card" href="/instituicoes/">
+      <span class="module-icon">🏛️</span>
+      <div class="module-name">Instituições</div>
+      <div class="module-desc">Instituições de ensino</div>
+    </a>
+    <a class="module-card" href="/areas/">
+      <span class="module-icon">🔬</span>
+      <div class="module-name">Áreas do Saber</div>
+      <div class="module-desc">Biológicas, Exatas...</div>
+    </a>
+    <a class="module-card" href="/cursos/">
+      <span class="module-icon">🎓</span>
+      <div class="module-name">Cursos</div>
+      <div class="module-desc">Todos os cursos</div>
+    </a>
+    <a class="module-card" href="/turmas/">
+      <span class="module-icon">🏫</span>
+      <div class="module-name">Turmas</div>
+      <div class="module-desc">Info A, Info B...</div>
+    </a>
+    <a class="module-card" href="/disciplinas/">
+      <span class="module-icon">📚</span>
+      <div class="module-name">Disciplinas</div>
+      <div class="module-desc">PSOO, LPI, Artes...</div>
+    </a>
+    <a class="module-card" href="/matriculas/">
+      <span class="module-icon">📋</span>
+      <div class="module-name">Matrículas</div>
+      <div class="module-desc">Vínculos estudante/curso</div>
+    </a>
+    <a class="module-card" href="/avaliacoes/">
+      <span class="module-icon">✍️</span>
+      <div class="module-name">Avaliações</div>
+      <div class="module-desc">Provas, trabalhos...</div>
+    </a>
+    <a class="module-card" href="/frequencias/">
+      <span class="module-icon">📅</span>
+      <div class="module-name">Frequências</div>
+      <div class="module-desc">Controle de faltas</div>
+    </a>
+    <a class="module-card" href="/ocorrencias/">
+      <span class="module-icon">⚠️</span>
+      <div class="module-name">Ocorrências</div>
+      <div class="module-desc">Advertências e registros</div>
+    </a>
+    <a class="module-card" href="/cidades/">
+      <span class="module-icon">📍</span>
+      <div class="module-name">Cidades</div>
+      <div class="module-desc">Municípios cadastrados</div>
+    </a>
+    <a class="module-card" href="/turnos/">
+      <span class="module-icon">🕐</span>
+      <div class="module-name">Turnos</div>
+      <div class="module-desc">Matutino, vespertino...</div>
+    </a>
+    <a class="module-card" href="/curso-disciplinas/">
+      <span class="module-icon">🔗</span>
+      <div class="module-name">Cursos × Disciplinas</div>
+      <div class="module-desc">Vínculos e cargas horárias</div>
+    </a>
+    <a class="module-card" href="/tipos-avaliacao/">
+      <span class="module-icon">🏷️</span>
+      <div class="module-name">Tipos de Avaliação</div>
+      <div class="module-desc">Prova, projeto, lista...</div>
+    </a>
+    <a class="module-card" href="/admin/" style="border-color:rgba(245,158,11,0.3);">
+      <span class="module-icon">⚙️</span>
+      <div class="module-name" style="color:var(--orange)">Administração</div>
+      <div class="module-desc">Painel Django Admin</div>
+    </a>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Frequências{% endblock %}
+{% block content %}
+<div class="container fade-in-up">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Fre<span>quências</span></h1>
+      <p class="page-subtitle">RF10 — Gerenciar frequência</p>
+    </div>
+    <span class="badge-count" id="row-count">{{ frequencias|length }} registro{{ frequencias|length|pluralize:"s" }}</span>
+  </div>
+  <div class="table-wrapper">
+    <div class="table-toolbar">
+      <span class="table-toolbar-title">Listagem de frequências</span>
+      <input class="search-input" id="table-search" type="text" placeholder="Buscar... ( / )">
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="0">Estudante <span class="sort-icon">↕</span></th>
+            <th data-sort="1">Curso <span class="sort-icon">↕</span></th>
+            <th data-sort="2">Disciplina <span class="sort-icon">↕</span></th>
+            <th data-sort="3">Nº de Faltas <span class="sort-icon">↕</span></th>
+            <th data-sort="4">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for f in frequencias %}
+          <tr>
+            <td>{{ f.pessoa }}</td>
+            <td><span class="tag tag-blue">{{ f.curso }}</span></td>
+            <td>{{ f.disciplina }}</td>
+            <td class="td-mono">{{ f.numero_faltas }}</td>
+            <td>
+              {% if f.numero_faltas == 0 %}
+                <span class="tag tag-green">Sem faltas</span>
+              {% elif f.numero_faltas <= 5 %}
+                <span class="tag tag-orange">Atenção</span>
+              {% else %}
+                <span class="tag tag-red">Crítico</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5"><div class="empty-state"><div class="empty-icon">📅</div><p>Nenhum registro de frequência. <a href="/admin/app/frequencia/add/">Adicionar via Admin</a></p></div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
